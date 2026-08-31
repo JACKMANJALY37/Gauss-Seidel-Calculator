@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gauss-Seidel Method Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nature-bg"></div>
+    
+    <div class="container">
+        <header>
+            <h1>GAUSS-SEIDEL MATRIX CALCULATOR</h1>
+            <p>SOLVE LINEAR SYSTEMS ITERATIVELY WITH CUSTOM GUESSES</p>
+        </header>
+
+        <div class="card intro-card">
+            <h2><b>📚 INTRODUCTION TO GAUSS-SEIDEL METHOD</b></h2>
+            <p><b>The Gauss-Seidel method</b> is an iterative numerical technique for solving systems of linear equations of the form <b>Ax = b</b>.</p>
+            <p><b>Key Features:</b></p>
+            <ul>
+                <li><b>Iterative Approach:</b> Starts with an initial guess and refines the solution through multiple iterations</li>
+                <li><b>Convergence:</b> Converges quickly for diagonally dominant matrices</li>
+                <li><b>Uses Latest Values:</b> Immediately uses updated values in calculations (unlike Jacobi method)</li>
+                <li><b>Formula:</b> x_i^(k+1) = (b_i - Σ(a_ij * x_j^(k+1)) - Σ(a_ij * x_j^(k))) / a_ii</li>
+            </ul>
+            <p><b>Applications:</b> Engineering simulations, finite element analysis, computational fluid dynamics, and large-scale scientific computing.</p>
+        </div>
+
+        <div class="card control-card">
+            <h2><b>1. SETUP SYSTEM</b></h2>
+            <div class="control-group">
+                <label for="matrixSize"><b>MATRIX DIMENSION (N × N):</b></label>
+                <select id="matrixSize">
+                    <option value="2">2 × 2</option>
+                    <option value="3" selected>3 × 3</option>
+                    <option value="4">4 × 4</option>
+                    <option value="5">5 × 5</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label><b>QUICK PRESETS:</b></label>
+                <div class="preset-buttons">
+                    <button type="button" id="preset1Btn"><b>LOAD 3×3 PRESET</b></button>
+                    <button type="button" id="clearBtn"><b>CLEAR ALL</b></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card matrix-card">
+            <h2><b>2. ENTER COEFFICIENTS [A] AND CONSTANTS [b]</b></h2>
+            <p class="hint"><b>ENTER MATRIX A COEFFICIENTS AND VECTOR b VALUES</b></p>
+            <div id="matrixContainer" class="matrix-grid-wrapper">
+                <!-- Dynamically generated via JS -->
+            </div>
+        </div>
+
+        <div class="card guess-card">
+            <h2><b>3. INITIAL GUESS VECTOR [x₀]</b></h2>
+            <p class="hint"><b>SPECIFY STARTING VALUES FOR ITERATION (DEFAULT: 0)</b></p>
+            <div id="guessContainer" class="guess-grid-wrapper">
+                <!-- Dynamically generated via JS -->
+            </div>
+        </div>
+
+        <div class="card settings-card">
+            <h2><b>4. CONFIGURATION</b></h2>
+            <div class="settings-grid">
+                <div class="control-group">
+                    <label for="tolerance"><b>TOLERANCE (TOL):</b></label>
+                    <input type="text" id="tolerance" value="1e-6">
+                </div>
+                <div class="control-group">
+                    <label for="numIter"><b>NUMBER OF ITERATIONS:</b></label>
+                    <input type="number" id="numIter" value="10" min="1" max="1000">
+                </div>
+                <div class="control-group">
+                    <label for="maxIter"><b>MAX ITERATIONS:</b></label>
+                    <input type="number" id="maxIter" value="100" min="1" max="1000">
+                </div>
+            </div>
+            <button type="button" id="calculateBtn" class="primary-btn"><b>CALCULATE SOLUTION</b></button>
+        </div>
+
+        <div id="resultsCard" class="card results-card hidden">
+            <h2><b>5. RESULTS & ITERATION LOG</b></h2>
+            <div id="statusMessage" class="status-badge"></div>
+            
+            <div class="final-solution-box">
+                <h3><b>FINAL APPROXIMATE SOLUTION [x]:</b></h3>
+                <div id="finalSolution" class="solution-values"></div>
+            </div>
+
+            <div class="table-container">
+                <h3><b>STEP-BY-STEP ITERATION HISTORY:</b></h3>
+                <table id="iterationTable">
+                    <thead>
+                        <tr id="tableHeaderRow">
+                            <th><b>Iteration</b></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Dynamically populated rows -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
